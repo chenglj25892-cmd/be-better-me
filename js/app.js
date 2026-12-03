@@ -206,7 +206,7 @@ function openNoteModal(note = null) {
     <form id="note-form">
       <div class="form-group">
         <label class="form-label">内容</label>
-        <textarea class="form-textarea" name="content" required placeholder="随时记下灵感、想法、待查资料...">${esc(note?.content || '')}</textarea>
+        <textarea class="form-textarea" name="content" required autofocus>${esc(note?.content || '')}</textarea>
       </div>
       <div class="form-group">
         <label class="form-label">标签</label>
@@ -225,6 +225,8 @@ function openNoteModal(note = null) {
     </form>
   `
   );
+
+  modalBody.querySelector('textarea[name="content"]')?.focus();
 
   modalBody.querySelectorAll('#note-tag-chips [data-tag]').forEach((btn) => {
     btn.addEventListener('click', () => {

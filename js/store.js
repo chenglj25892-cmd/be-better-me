@@ -1,7 +1,8 @@
 import { toDateStr, addDays, startOfDay, extractTailDigit } from './beijing.js';
 
 const STORAGE_KEY = 'be_better_me_state_v1';
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
+const LEGACY_WELCOME_NOTE = '欢迎使用随手记！随时记录灵感、待办或备忘，还可以一键转为今日安排。';
 
 export const CATEGORIES = [
   { id: '学习', label: '学习', color: '#8b5cf6' },
@@ -82,16 +83,7 @@ function getDefaultState() {
         createdAt: Date.now(),
       },
     ],
-    notes: [
-      {
-        id: uid('nte'),
-        content: '欢迎使用随手记！随时记录灵感、待办或备忘，还可以一键转为今日安排。',
-        tag: '备忘',
-        pinned: true,
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-      },
-    ],
+    notes: [],
     plate: {
       plateNumber: '京 · 尾号7',
       tailDigit: 7,
@@ -125,7 +117,9 @@ class Store {
         settings: { ...defaults.settings, ...(parsed.settings || {}) },
         habits: Array.isArray(parsed.habits) ? parsed.habits : defaults.habits,
         tasks: Array.isArray(parsed.tasks) ? parsed.tasks : defaults.tasks,
-        notes: Array.isArray(parsed.notes) ? parsed.notes : defaults.notes,
+        notes: Array.isArray(parsed.notes)
+          ? parsed.notes.filter((n) => n && n.content !== LEGACY_WELCOME_NOTE)
+          : [],
         birthdays: Array.isArray(parsed.birthdays) ? parsed.birthdays : [],
         stocks: Array.isArray(parsed.stocks) ? parsed.stocks : [],
       };

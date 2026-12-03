@@ -66,7 +66,7 @@ export function renderNotesView(container, ctx) {
         `
             )
             .join('')
-        : `<div class="empty-state">暂无匹配的随手记<br/>点击右上角「+ 写一条」随时记录想法吧</div>`
+        : `<div class="empty-state">暂无记录</div>`
     }
   `;
 
